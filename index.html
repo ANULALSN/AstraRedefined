@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Astra PSC Coaching Academy - The Quantum Standard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#050A1A",
+                "accent": "#60A5FA",
+                "premium-silver": "#CBD5E1",
+                "platinum": "#F8FAFC",
+                "glass-white": "rgba(255, 255, 255, 0.05)",
+              },
+              fontFamily: {
+                "display": ["Plus Jakarta Sans", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        @keyframes float {
+            0% { transform: translateY(0px) rotateY(-5deg); }
+            50% { transform: translateY(-20px) rotateY(-8deg); }
+            100% { transform: translateY(0px) rotateY(-5deg); }
+        }
+        .premium-gradient {
+            background: linear-gradient(45deg, #60A5FA, #E2E8F0, #94A3B8, #F8FAFC, #60A5FA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        .platinum-foil-bg {
+            background: linear-gradient(135deg, #94A3B8 0%, #F1F5F9 45%, #CBD5E1 50%, #F8FAFC 55%, #94A3B8 100%);
+        }
+        .book-shadow {
+            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.5), 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+        }
+        .paper-texture {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: #050A1A;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .reveal-text {
+            overflow: hidden;
+            display: inline-block;
+        }
+        .book-animate {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#020617] font-display text-slate-200 antialiased overflow-x-hidden">
+<!-- Intro Animation Overlay -->
+<div class="intro-overlay" id="introOverlay">
+    <div class="flex flex-col items-center gap-6">
+        <div class="w-16 h-[2px] bg-accent/20 relative overflow-hidden">
+            <div class="absolute inset-0 bg-accent w-full" id="loaderProgress" style="transform: translateX(-100%)"></div>
+        </div>
+        <h1 class="text-platinum text-2xl font-black tracking-[0.3em] uppercase opacity-0" id="introLogo">Astra</h1>
+    </div>
+</div>
+
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 px-6 py-5 lg:px-20 transition-all duration-500" id="mainHeader">
+<div class="max-w-7xl mx-auto glass-card rounded-2xl px-8 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-accent rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(96,165,250,0.4)]">
+<span class="material-symbols-outlined text-white text-2xl">auto_awesome</span>
+</div>
+<h1 class="text-white text-xl font-black tracking-tight uppercase">Astra <span class="text-accent underline decoration-accent/30 underline-offset-4">Academy</span></h1>
+</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-sm font-semibold text-slate-300 hover:text-white transition-colors" href="#">Curriculum</a>
+<a class="text-sm font-semibold text-slate-300 hover:text-white transition-colors" href="#">Success Stories</a>
+<a class="text-sm font-semibold text-slate-300 hover:text-white transition-colors" href="#">Study Vault</a>
+<button class="bg-white text-primary px-7 py-2.5 rounded-xl text-sm font-bold shadow-xl hover:scale-105 transition-all">
+                    Enroll Now
+                </button>
+</nav>
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="relative pt-24">
+<!-- Hero Section -->
+<section class="py-16 lg:py-32 px-6">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+<div class="flex flex-col gap-10 opacity-0" id="heroContent">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card w-fit">
+<span class="material-symbols-outlined text-accent text-sm">stars</span>
+<span class="text-[10px] font-black uppercase tracking-[0.2em] text-accent">The Quantum Standard of PSC</span>
+</div>
+<h2 class="text-6xl lg:text-8xl font-black text-white leading-[0.95] tracking-tighter">
+                        Your Gateway to <br/><span class="premium-gradient">Govt Jobs</span> in Kerala.
+                    </h2>
+<p class="text-xl text-slate-400 leading-relaxed max-w-xl">
+                        Astra PSC Academy Narikkuni provides high-fidelity coaching for Kerala PSC exams. We guide you from basic tutorials to strategic competitive success.
+                    </p>
+<div class="flex flex-wrap gap-5 pt-4">
+<button class="bg-accent text-white px-10 py-5 rounded-2xl font-black text-lg shadow-[0_20px_40px_rgba(96,165,250,0.3)] hover:scale-105 transition-transform flex items-center gap-3">
+                            Initiate Journal
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="glass-card text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/10 transition-colors">
+                            View Syllabus
+                        </button>
+</div>
+</div>
+
+<!-- 3D Book Illustration Container -->
+<div class="relative flex justify-center items-center opacity-0 scale-90" id="heroBook">
+<!-- Ambient Glow -->
+<div class="absolute inset-0 bg-accent/20 blur-[120px] rounded-full"></div>
+
+<!-- The 3D Book Component -->
+<div class="relative w-[320px] h-[480px] sm:w-[420px] sm:h-[600px] bg-slate-900 rounded-r-2xl rounded-l-sm book-shadow transform perspective-[2000px] rotate-y-[-5deg] overflow-hidden group book-animate">
+<!-- Book Spine Detail -->
+<div class="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-black/40 to-transparent border-r border-white/5 z-10"></div>
+<!-- Book Cover Content -->
+<div class="absolute inset-0 p-12 flex flex-col items-center justify-between border-l-[8px] border-slate-800">
+<div class="w-28 h-28 glass-card rounded-full flex items-center justify-center shadow-2xl">
+<span class="material-symbols-outlined text-6xl text-accent" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="text-center">
+<div class="h-[2px] w-16 bg-accent/30 mx-auto mb-8"></div>
+<h3 class="text-4xl font-black text-platinum tracking-[0.25em] uppercase leading-tight">ASTRA</h3>
+<p class="text-accent font-bold tracking-[0.6em] uppercase text-xs mt-4">Premium Journal</p>
+<div class="h-[1px] w-24 bg-white/10 mx-auto mt-8"></div>
+</div>
+<div class="text-center">
+<p class="text-slate-400 text-[10px] uppercase tracking-[0.4em] font-black">Official Study Dossier</p>
+<p class="text-accent/40 text-[9px] uppercase tracking-[0.2em] mt-2">Narikkuni Cohort 2025</p>
+</div>
+</div>
+<!-- Holographic Overlay -->
+<div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay" style="background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');"></div>
+</div>
+
+<!-- Floating Elements (Glassmorphic) -->
+<div class="absolute -bottom-12 -right-12 w-56 h-72 glass-card rounded-3xl shadow-2xl p-8 transform rotate-6 border border-white/20 hidden sm:block">
+<div class="h-1.5 w-1/2 bg-accent/30 rounded-full mb-6"></div>
+<div class="space-y-3">
+<div class="h-1.5 w-full bg-white/5 rounded-full"></div>
+<div class="h-1.5 w-full bg-white/5 rounded-full"></div>
+<div class="h-1.5 w-3/4 bg-white/5 rounded-full"></div>
+</div>
+<div class="mt-12 size-16 rounded-2xl bg-accent/20 flex items-center justify-center ml-auto">
+<span class="material-symbols-outlined text-accent text-3xl">verified</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Advantage Grid Section -->
+<section class="bg-primary py-32 px-6 relative overflow-hidden">
+<!-- Decorative Lines -->
+<div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent/30 to-transparent"></div>
+<div class="max-w-7xl mx-auto">
+<div class="mb-20 text-center reveal-section">
+<h2 class="text-platinum text-4xl lg:text-6xl font-black mb-6">The Astra Advantage</h2>
+<p class="text-slate-400 text-lg">Kerala's most trusted coaching center for Civil Service and PSC aspirants</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="glass-card p-10 rounded-3xl hover:border-accent/50 transition-all group reveal-card">
+<div class="size-16 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-8 group-hover:bg-accent transition-all duration-500">
+<span class="material-symbols-outlined text-accent group-hover:text-white text-4xl">school</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4">Expert Faculty</h3>
+<p class="text-slate-400 leading-relaxed">Learn from veterans and top-ranking PSC officers who provide insights beyond the textbooks.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-10 rounded-3xl hover:border-accent/50 transition-all group reveal-card">
+<div class="size-16 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-8 group-hover:bg-accent transition-all duration-500">
+<span class="material-symbols-outlined text-accent group-hover:text-white text-4xl">history_edu</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4">Platinum-Standard Material</h3>
+<p class="text-slate-400 leading-relaxed">Meticulously researched study journals and capsules designed for maximum retention and recall.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-10 rounded-3xl hover:border-accent/50 transition-all group reveal-card">
+<div class="size-16 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-8 group-hover:bg-accent transition-all duration-500">
+<span class="material-symbols-outlined text-accent group-hover:text-white text-4xl">monitoring</span>
+</div>
+<h3 class="text-2xl font-bold text-white mb-4">Real-time Analytics</h3>
+<p class="text-slate-400 leading-relaxed">Personalized dashboard that acts like a digital journal, logging every milestone and mock test result.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Subjects / Journal Categories -->
+<section class="py-32 px-6 bg-slate-950/50">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-16 reveal-section">
+<div class="max-w-2xl">
+<h2 class="text-white text-4xl lg:text-5xl font-black mb-6">Quantum Study Modules</h2>
+<p class="text-slate-400 text-lg">Deep dive into a comprehensive catalog designed for absolute competitive dominance.</p>
+</div>
+<a class="text-accent font-black flex items-center gap-3 hover:gap-6 transition-all group" href="#">
+                        DECRYPT ALL SUBJECTS
+                        <span class="material-symbols-outlined">arrow_right_alt</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Journal Card 1 -->
+<div class="group relative overflow-hidden rounded-[2.5rem] aspect-[3/4] cursor-pointer shadow-2xl reveal-card">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: linear-gradient(to bottom, rgba(5,10,26,0.2), rgba(5,10,26,0.95)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzF9roIZI2wy2l9iZpOt8THteJftpC_OSQ4BrMgYeCJwfivIWwY1teaesJ-Wur1zqbGR7g08popQOiuDfrEkqml2q_5AtHiSehY0JL-4RR2qpi1Yts4OR_Y-yJrkRFGZkAoWw-b-O9hXow9yH16Kug1YY9Gu0ajISEDZ7oDZPahVBzt9mPKWt1fVzF467-gMeeXmRbBnOuRoUelh4ineZOVoyRslazg0xl9D7_viAi2cXZFEJuMzplvEqWVIWvwS8x7fmA3REC1Dsg')"></div>
+<div class="absolute inset-0 p-10 flex flex-col justify-end">
+<div class="mb-6 size-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl">
+<span class="material-symbols-outlined text-accent text-3xl">public</span>
+</div>
+<h3 class="text-white text-3xl font-black mb-3">General Studies</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Comprehensive coverage of Indian polity, geography, and history through a high-fidelity lens.</p>
+</div>
+</div>
+<!-- Journal Card 2 -->
+<div class="group relative overflow-hidden rounded-[2.5rem] aspect-[3/4] cursor-pointer shadow-2xl reveal-card">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: linear-gradient(to bottom, rgba(5,10,26,0.2), rgba(5,10,26,0.95)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuACAznl3RKj1xj_Yv4UKJof6m8VONskw6hyG_D_KhNxyfFWvHCbBfQ1iVGDNXkMvTqIf2lZ0e9AjRfdrCc0TuLmMuiScKL7dCV5rCg6YL-BnSsampNWpl3hxth3UKCyhIcLWnWh_Rv7ZhZiBCdMX7SU4vNjdwnQmiY08yUc5l8akjzr4fpvPPZvsmKjyXZqYRxGVlzUVRmmZmRidZ1di5nZ_5dYHjAHWaG-L7NJGbX3iyhLd6T9AOXDAZwfZddXa7bvFX5EF_GaQELF')"></div>
+<div class="absolute inset-0 p-10 flex flex-col justify-end">
+<div class="mb-6 size-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl">
+<span class="material-symbols-outlined text-accent text-3xl">calculate</span>
+</div>
+<h3 class="text-white text-3xl font-black mb-3">Quant Analysis</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Logic-driven problem solving and mathematical shortcuts for rapid-fire accuracy.</p>
+</div>
+</div>
+<!-- Journal Card 3 -->
+<div class="group relative overflow-hidden rounded-[2.5rem] aspect-[3/4] cursor-pointer shadow-2xl reveal-card">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" style="background-image: linear-gradient(to bottom, rgba(5,10,26,0.2), rgba(5,10,26,0.95)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3Z5Fa9AhcrHKevUf1sP2MbM5E5a-VZyaU5fS4gdvjS6-JlYPetOzGudMDe1zmdCbbEq-H9Y0Teu3xYcfENmIhr0iENm_u0hdIFKNvUn8k0qCMOGOsan5aikYGw1Y8dvEV6J5Nzf42GW7yEwpd7m-iY7NZ17AKtujxVSYEZVN_bhE4dQogMHPra-GDkDevJFXHEMcZrnIu-DwDJBPf2BmaYYwub5yGVWxFaGKYRy9uO4TaxkvWzrQcVRFaAKPSzYYXcT1F9GqdrK6x')"></div>
+<div class="absolute inset-0 p-10 flex flex-col justify-end">
+<div class="mb-6 size-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-2xl">
+<span class="material-symbols-outlined text-accent text-3xl">terminal</span>
+</div>
+<h3 class="text-white text-3xl font-black mb-3">PSC Master Feed</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Daily curated current affairs updates and PSC intelligence shifts for Kerala aspirants.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Interactive Study Journal Mockup -->
+<section class="py-32 px-6">
+<div class="max-w-5xl mx-auto">
+<div class="paper-texture p-12 lg:p-24 rounded-[3rem] shadow-[0_50px_100px_rgba(0,0,0,0.4)] border border-white/10 relative overflow-hidden reveal-section">
+<!-- Ambient light inside the paper -->
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-accent/10 blur-[100px] rounded-full"></div>
+
+<div class="grid lg:grid-cols-2 gap-16 items-start relative z-10">
+<div>
+<span class="premium-gradient font-black text-xs uppercase tracking-[0.4em] mb-6 block">Module Briefing</span>
+<h3 class="text-4xl font-black text-primary mb-8 tracking-tight">Mastering Indian Constitution</h3>
+<div class="space-y-6">
+<div class="flex items-center gap-5 pb-6 border-b border-slate-200">
+<div class="size-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-black shadow-inner">01</div>
+<p class="font-bold text-slate-700">Preamble &amp; Fundamental Rights</p>
+</div>
+<div class="flex items-center gap-5 pb-6 border-b border-slate-200">
+<div class="size-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-black shadow-inner">02</div>
+<p class="font-bold text-slate-700">Directive Principles &amp; Policy</p>
+</div>
+<div class="flex items-center gap-5 pb-6 border-b border-slate-200">
+<div class="size-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-black shadow-inner">03</div>
+<p class="font-bold text-slate-700">The Union &amp; territories</p>
+</div>
+</div>
+<div class="mt-16 flex items-center gap-6">
+<div class="size-16 rounded-2xl overflow-hidden shadow-xl border-2 border-primary/10">
+<img alt="Faculty member" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj4jXc5TS9DDoZWooyuUEO0VfrMoRsZb73gYRwj0bzUzdEfe2cMRT5TMAgEu-9Tles27x7uVsU3wjQaiCC0piA8L2XoVtIb2Th39XZ5Zs9320mV-2Iw7gzz8zXYodPIBQ80PT1O8B7cfYdbVFMgONF2oy_Dry2NfSrBuJKJgMY3wLnh7r6yoY9lS4UvErWOiJGs_y3RmKvwu4tPcbWCQgpPDOueXItexhkKXjjbwefUZBIKZ-gQ7ONDl0HwMuSYWGyZFb0caCLMSSZ"/>
+</div>
+<div>
+<p class="font-black text-primary text-lg">Dr. Rajesh Menon</p>
+<p class="text-xs text-slate-500 font-bold uppercase tracking-widest">Faculty Head / Polity</p>
+</div>
+</div>
+</div>
+<div class="bg-primary p-12 rounded-[2.5rem] shadow-2xl text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+<h4 class="text-accent font-black text-6xl mb-3 tracking-tighter">98%</h4>
+<p class="text-slate-500 text-[10px] uppercase tracking-[0.4em] font-black mb-12">Institutional Success Ratio</p>
+<div class="space-y-4 text-left">
+<div class="glass-card p-5 rounded-2xl flex items-center justify-between border-white/5">
+<span class="text-white text-sm font-bold">Quantum Mock Trials</span>
+<span class="material-symbols-outlined text-accent">bolt</span>
+</div>
+<div class="glass-card p-5 rounded-2xl flex items-center justify-between border-white/5">
+<span class="text-white text-sm font-bold">Platinum Study Kits</span>
+<span class="material-symbols-outlined text-accent">layers</span>
+</div>
+<div class="glass-card p-5 rounded-2xl flex items-center justify-between border-white/5">
+<span class="text-white text-sm font-bold">Personal Neural Mentor</span>
+<span class="material-symbols-outlined text-accent">psychology</span>
+</div>
+</div>
+<button class="w-full mt-10 bg-white py-5 rounded-2xl font-black text-primary hover:bg-accent hover:text-white transition-all duration-500 shadow-xl">
+                                INITIATE LOG
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary py-32 px-6 border-t border-white/5">
+<div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-20">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-4 mb-10">
+<div class="size-12 bg-accent rounded-xl flex items-center justify-center shadow-[0_0_30px_rgba(96,165,250,0.3)]">
+<span class="material-symbols-outlined text-white text-3xl">auto_awesome</span>
+</div>
+<h2 class="text-white text-3xl font-black tracking-tight uppercase">Astra <span class="text-accent underline decoration-accent/30 underline-offset-8">PSC Academy</span></h2>
+</div>
+<p class="text-slate-500 max-w-sm mb-12 text-lg leading-relaxed">
+                    Kerala's premier PSC coaching institution. Empowering students in Narikkuni to secure their future in government service.
+                </p>
+<div class="flex gap-5">
+<a class="size-12 rounded-2xl glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-accent transition-all duration-500" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="size-12 rounded-2xl glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-accent transition-all duration-500" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+<a class="size-12 rounded-2xl glass-card flex items-center justify-center text-slate-400 hover:text-white hover:bg-accent transition-all duration-500" href="#">
+<span class="material-symbols-outlined">call</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="text-white font-black uppercase tracking-[0.3em] text-[10px] mb-8">Access Vault</h4>
+<ul class="space-y-5 text-slate-500 font-bold">
+<li><a class="hover:text-accent transition-colors" href="#">Standard Materials</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Simulation Trials</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Officer Profiles</a></li>
+<li><a class="hover:text-accent transition-colors" href="#">Hall of Merit</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-black uppercase tracking-[0.3em] text-[10px] mb-8">Location & Contact</h4>
+<p class="text-slate-500 text-sm leading-relaxed mb-8">
+                    Located in: myG Narikkuni<br/>
+                    Poonoor - Narikkuni Rd, Narikkuni<br/>
+                    Kerala 673585<br/>
+                    Ph: 090727 78428
+                </p>
+<div class="space-y-2">
+<p class="text-[9px] text-accent font-black uppercase tracking-widest">Active Status</p>
+<p class="text-slate-600 text-xs">Open · Closes 10:00 PM IST</p>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-20 mt-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+<p class="text-slate-600 text-[10px] uppercase tracking-[0.5em] font-black">© 2025 ASTRA PSC ACADEMY NARIKKUNI. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-10 text-[10px] text-slate-600 uppercase font-black tracking-widest">
+<a class="hover:text-white transition-all" href="#">Privacy Protocol</a>
+<a class="hover:text-white transition-all" href="#">Engagement Terms</a>
+</div>
+</div>
+</footer>
+
+<script>
+    // Register ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Initial Load Animation
+    window.addEventListener('load', () => {
+        const tl = gsap.timeline();
+        
+        // Intro Overlay Animation
+        tl.to('#loaderProgress', {
+            x: '0%',
+            duration: 1.2,
+            ease: 'power4.inOut'
+        })
+        .to('#introLogo', {
+            opacity: 1,
+            y: -10,
+            duration: 0.6,
+            ease: 'power2.out'
+        })
+        .to('#introOverlay', {
+            y: '-100%',
+            duration: 1,
+            ease: 'expo.inOut',
+            delay: 0.2
+        })
+        
+        // Header Reveal
+        .from('#mainHeader', {
+            y: -50,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'back.out(1.7)'
+        }, '-=0.5')
+        
+        // Hero Content Reveal
+        .to('#heroContent', {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            ease: 'power4.out'
+        }, '-=0.3')
+        .from('#heroContent > *', {
+            y: 30,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: 'power3.out'
+        }, '-=0.8')
+        
+        // Book Component Reveal
+        .to('#heroBook', {
+            opacity: 1,
+            scale: 1,
+            duration: 1.5,
+            ease: 'elastic.out(1, 0.75)'
+        }, '-=1.2');
+
+        // Scroll Reveal Animations
+        gsap.utils.toArray('.reveal-section').forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 85%',
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out'
+            });
+        });
+
+        gsap.utils.toArray('.reveal-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 90%',
+                },
+                y: 60,
+                opacity: 0,
+                duration: 0.8,
+                delay: i % 3 * 0.15,
+                ease: 'power2.out'
+            });
+        });
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('py-3');
+                header.querySelector('.max-w-7xl').classList.add('bg-primary/80');
+            } else {
+                header.classList.remove('py-3');
+                header.querySelector('.max-w-7xl').classList.remove('bg-primary/80');
+            }
+        });
+    });
+</script>
+</body></html>
